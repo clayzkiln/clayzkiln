@@ -6,13 +6,15 @@ const root=resolve('dist');
 // Prices remain in the existing durable studio database. Never forward visitor
 // cookies or identity headers to the studio; this endpoint is read-only.
 const studio='https://clayz-kiln.fpour22940.chatgpt.site';
-const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml','.ico':'image/x-icon'};
+const mime={'.txt':'text/plain; charset=utf-8','.xml':'application/xml; charset=utf-8','.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml','.ico':'image/x-icon'};
 export const server=createServer(async(req,res)=>{
  try{
   const url=new URL(req.url,'http://localhost');
   res.setHeader('X-Content-Type-Options','nosniff');
   res.setHeader('Referrer-Policy','strict-origin-when-cross-origin');
   if(!['GET','HEAD'].includes(req.method)){res.writeHead(405,{'Allow':'GET, HEAD'});res.end();return;}
+  if(['/health','/studio','/api/catalog'].includes(url.pathname))res.setHeader('X-Robots-Tag','noindex');
+  if(url.pathname==='/index.html'){res.writeHead(301,{'Location':'/'});res.end();return;}
   if(url.pathname==='/health'){res.writeHead(200,{'Content-Type':'text/plain'});res.end('OK');return;}
   if(url.pathname==='/studio'){
    res.writeHead(302,{'Location':studio+'/signin-with-chatgpt?return_to=%2F','Cache-Control':'no-store'});res.end();return;
