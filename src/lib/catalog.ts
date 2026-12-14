@@ -2,6 +2,11 @@ export type Photo = {file:number|string; src?:string; x:number; y:number; w:numb
 export type Piece = {id:string;name:string;group:string;description:string;photos:Photo[]};
 const photo=(file:number,y:number,h:number,x=0,w=706):Photo=>({file,y,h,x,w});
 export const pieces:Piece[]=[
+ {id:'geometric-bowls',name:'Geometric Bowls',group:'Pattern & form',description:'Blue and teal bowls with hand-painted geometric patterns and contrasting cream details.',photos:[1,2,3,4].map(n=>({file:`geometric-bowls-${n}`,src:`/collections/geometric-bowls-${n}.webp`,x:0,y:0,w:0,h:0}))},
+ {id:'playground',name:'Playground',group:'Pattern & form',description:'A rounded, three-footed vessel in earthy orange, with playful lines and geometric shapes in red, blue, yellow, and cream.',photos:[1,2,3,4].map(n=>({file:`playground-${n}`,src:`/collections/playground-${n}.webp`,x:0,y:0,w:0,h:0}))},
+ {id:'blue-geometry',name:'Blue Geometry',group:'Pattern & form',description:'Cobalt and sky-blue geometry connects two cream vessels: one rounded, one tall, with playful possibilities for stacking.',photos:[1,2,3,4].map(n=>({file:`blue-geometry-${n}`,src:`/collections/blue-geometry-${n}.webp`,x:0,y:0,w:0,h:0}))},
+ {id:'orange-geometry',name:'Orange Geometry',group:'Pattern & form',description:'Orange and golden-yellow patterns wrap a pair of sculptural cream vessels, shown side by side and stacked.',photos:[1,2,3].map(n=>({file:`orange-geometry-${n}`,src:`/collections/orange-geometry-${n}.webp`,x:0,y:0,w:0,h:0}))},
+ {id:'teal-geometry',name:'Teal Geometry',group:'Pattern & form',description:'Teal and cream geometric patterns connect sculptural vessels in varied shapes, shown together, individually, and stacked.',photos:[1,2,3,4,5,6,7].map(n=>({file:`teal-geometry-${n}`,src:`/collections/teal-geometry-${n}.webp`,x:0,y:0,w:0,h:0}))},
  {id:'carousel',name:'Carousel',group:'Circus',description:'A procession of horses circles a sculptural vase, framed by playful red and cream stripes.',photos:[photo(2610,365,770)]},
  {id:'tiny-worlds',name:'Tiny Worlds',group:'Little worlds',description:'Small houses and trees turn everyday vessels into landscapes to get lost in.',photos:[photo(2603,380,770),photo(2602,395,760)]},
  {id:'staircase',name:'Staircase',group:'Little worlds',description:'A quiet cream vessel with a staircase to somewhere unexpected.',photos:[photo(2616,305,820)]},
@@ -14,6 +19,4 @@ export const pieces:Piece[]=[
  {id:'blue-perspective',name:'Blue Perspective',group:'Pattern & form',description:'Cobalt planes play with depth across a bottle-shaped vessel.',photos:[photo(2605,245,770)]},
  {id:'black-orbit',name:'Black Orbit',group:'Pattern & form',description:'A matte black silhouette with an off-center spherical detail.',photos:[photo(2607,235,680)]},
  {id:'poppy',name:'Poppy',group:'Otherworldly',description:'Soft green, pink rims, and flashes of orange come together in an unusual little arrangement.',photos:[photo(2601,395,760)]},
- {id:'orange-geometry',name:'Orange Geometry',group:'Pattern & form',description:'Orange and golden-yellow patterns wrap a pair of sculptural cream vessels, shown side by side and stacked.',photos:[1,2,3].map(n=>({file:`orange-geometry-${n}`,src:`/collections/orange-geometry-${n}.webp`,x:0,y:0,w:0,h:0}))},
- {id:'blue-geometry',name:'Blue Geometry',group:'Pattern & form',description:'Cobalt and sky-blue geometry connects two cream vessels: one rounded, one tall, with playful possibilities for stacking.',photos:[1,2,3,4,5,6].map(n=>({file:`blue-geometry-${n}`,src:`/collections/blue-geometry-${n}.webp`,x:0,y:0,w:0,h:0}))}
 ];
