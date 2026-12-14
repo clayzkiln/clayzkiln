@@ -6,7 +6,7 @@ const root=resolve('dist');
 // Prices remain in the existing durable studio database. Never forward visitor
 // cookies or identity headers to the studio; this endpoint is read-only.
 const studio='https://clayz-kiln.fpour22940.chatgpt.site';
-const mime={'.txt':'text/plain; charset=utf-8','.xml':'application/xml; charset=utf-8','.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml','.ico':'image/x-icon'};
+const mime={'.jpg':'image/jpeg','.jpeg':'image/jpeg','.txt':'text/plain; charset=utf-8','.xml':'application/xml; charset=utf-8','.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.png':'image/png','.webp':'image/webp','.svg':'image/svg+xml','.ico':'image/x-icon'};
 export const server=createServer(async(req,res)=>{
  try{
   const url=new URL(req.url,'http://localhost');

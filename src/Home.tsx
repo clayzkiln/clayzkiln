@@ -6,7 +6,7 @@ import {pieces,type Photo,type Piece} from '@/lib/catalog';
 const instagram='https://www.instagram.com/clayz.kiln/';
 const groups=['All objects','Circus','Little worlds','Pattern & form','Otherworldly'];
 function PhotoFrame({photo,alt,eager=false}:{photo:Photo;alt:string;eager?:boolean}){
- return <div className="photo-frame cutout-frame"><img src={`/pottery-cutouts/IMG_${photo.file}.webp`} alt={alt} loading={eager?'eager':'lazy'} draggable={false}/></div>
+ return <div className={`photo-frame cutout-frame${photo.src?' collection-photo':''}`}><img src={photo.src??`/pottery-cutouts/IMG_${photo.file}.webp`} alt={alt} loading={eager?'eager':'lazy'} draggable={false}/></div>
 }
 const money=(n:number|null|undefined)=>n==null?'Inquire':new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:n%100?2:0}).format(n/100);
 export default function Home(){

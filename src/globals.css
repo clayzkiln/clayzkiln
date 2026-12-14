@@ -43,3 +43,6 @@ footer .brand-logo img{width:76px;height:110px}
 
 /* Product photo navigation. */
 .piece-image{position:relative}.photo-navigation{width:100%;max-width:300px;margin-bottom:25px}.photo-navigation-row{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:12px}.photo-navigation-row p{font-size:13px}.photo-arrow{display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--line);border-radius:50%;font-size:20px}.photo-arrow:hover{border-color:var(--red);color:var(--red)}.photo-navigation .thumbnails{margin-bottom:0}.thumbnails button{position:relative}.photo-number{display:block;padding:5px 0 2px;font-size:12px}.thumbnails button[aria-pressed=true] .photo-number{color:var(--red);font-weight:700}
+
+.photo-frame.cutout-frame.collection-photo img{padding:6%;object-fit:contain}
+.thumbnails{flex-wrap:wrap}
