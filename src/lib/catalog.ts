@@ -2,6 +2,7 @@ export type Photo = {file:number|string; src?:string; x:number; y:number; w:numb
 export type Piece = {id:string;name:string;group:string;description:string;photos:Photo[]};
 const photo=(file:number,y:number,h:number,x=0,w=706):Photo=>({file,y,h,x,w});
 export const pieces:Piece[]=[
+ {id:'madrid',name:'Madrid',group:'Otherworldly',description:'Sculptural black pitchers with bull-inspired silhouettes, small horns, and curled tail handles. A playful pair with richly textured surfaces.',photos:[1,2,3].map(n=>({file:`madrid-${n}`,src:`/collections/madrid-${n}.webp`,x:0,y:0,w:0,h:0}))},
  {id:'geometric-bowls',name:'Geometric Bowls',group:'Pattern & form',description:'Blue and teal bowls with hand-painted geometric patterns and contrasting cream details.',photos:[1,2,3,4].map(n=>({file:`geometric-bowls-${n}`,src:`/collections/geometric-bowls-${n}.webp`,x:0,y:0,w:0,h:0}))},
  {id:'playground',name:'Playground',group:'Pattern & form',description:'A rounded, three-footed vessel in earthy orange, with playful lines and geometric shapes in red, blue, yellow, and cream.',photos:[1,2,3,4].map(n=>({file:`playground-${n}`,src:`/collections/playground-${n}.webp`,x:0,y:0,w:0,h:0}))},
  {id:'blue-geometry',name:'Blue Geometry',group:'Pattern & form',description:'Cobalt and sky-blue geometry connects two cream vessels: one rounded, one tall, with playful possibilities for stacking.',photos:[1,2,3,4].map(n=>({file:`blue-geometry-${n}`,src:`/collections/blue-geometry-${n}.webp`,x:0,y:0,w:0,h:0}))},
