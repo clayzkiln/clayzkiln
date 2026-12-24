@@ -30,6 +30,8 @@ export const server=createServer(async(req,res)=>{
    }catch{res.writeHead(503,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify({error:'Prices temporarily unavailable.'}));}
    return;
   }
+  // Preserve old links while directing visitors to the always-available CDN site.
+  res.writeHead(301,{'Location':'https://clayzkiln-pottery.onrender.com'+url.pathname+url.search,'Cache-Control':'public, max-age=3600'});res.end();return;
   let file=resolve(root,'.'+decodeURIComponent(url.pathname));
   if(file!==root&&!file.startsWith(root+sep)){res.writeHead(403);res.end();return;}
   if(url.pathname==='/')file=resolve(root,'index.html');
