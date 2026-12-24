@@ -46,3 +46,6 @@ footer .brand-logo img{width:76px;height:110px}
 
 .photo-frame.cutout-frame.collection-photo img{padding:6%;object-fit:contain}
 .thumbnails{flex-wrap:wrap}
+
+.contact .patreon-link{margin-left:12px}
+@media(max-width:650px){.contact .patreon-link{margin-left:8px}}
