@@ -10,8 +10,7 @@ function PhotoFrame({photo,alt,eager=false}:{photo:Photo;alt:string;eager?:boole
 }
 const money=(n:number|null|undefined)=>n==null?'Inquire':new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:n%100?2:0}).format(n/100);
 export default function Home(){
- const [paused,setPaused]=useState(false);
- useEffect(()=>{setPaused(window.matchMedia('(prefers-reduced-motion: reduce)').matches)},[]);
+ const [paused,setPaused]=useState(true);
  const [filter,setFilter]=useState('All objects');const [selected,setSelected]=useState<Piece|null>(null);const [view,setView]=useState(0);
  const [prices,setPrices]=useState<Record<string,number|null>>({});const [canEdit,setCanEdit]=useState(false);const [editing,setEditing]=useState(false);const [draft,setDraft]=useState<Record<string,string>>({});const [saving,setSaving]=useState(false);const [message,setMessage]=useState('');const [loadError,setLoadError]=useState(false);
  async function load(){try{const r=await fetch('/api/catalog');if(!r.ok)throw Error();const d=await r.json() as {prices:Record<string,number|null>;canEdit:boolean};setPrices(d.prices);setCanEdit(d.canEdit);setLoadError(false)}catch{setLoadError(true)}}

@@ -8,13 +8,12 @@ export function CarouselVase({paused}:{paused:boolean}) {
   const ctx=canvas.getContext('2d');if(!ctx)return;
   let frame=0,disposed=false,previous=0,visible=true;
   const vase=new Image();const horse=new Image();
-  const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
   const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting});observer.observe(canvas);
   const load=(image:HTMLImageElement,src:string)=>new Promise<void>((resolve,reject)=>{image.onload=()=>resolve();image.onerror=()=>reject(new Error('Animation image unavailable'));image.src=src});
   let crop={x:0,y:0,w:1,h:1};
   function render(now:number){
    if(disposed||!ctx||!canvas)return;
-   if(previous&&!paused&&!motion.matches&&visible&&!document.hidden)clock.current+=Math.min(now-previous,50)/1000;
+   if(previous&&!paused&&visible&&!document.hidden)clock.current+=Math.min(now-previous,50)/1000;
    previous=now;
    ctx.clearRect(0,0,1145,1374);ctx.drawImage(vase,0,0,1145,1374);
    ctx.save();
